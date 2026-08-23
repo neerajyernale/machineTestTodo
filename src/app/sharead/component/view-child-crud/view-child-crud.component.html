@@ -1,0 +1,66 @@
+<p>view-child-crud works!</p>
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h1>Student Crud</h1>
+        </div>
+        <div class="card-body">
+          <label for="fname">Fname*</label>
+          <input class="form-control" type="text" #fname id="fname">
+
+          <label for="lname">Lname*</label>
+          <input class="form-control" type="text" #lname id="lname">
+
+          <label for="email">Email*</label>
+          <input class="form-control" type="text" #email id="email">
+
+          <label for="contact">Contact*</label>
+          <input class="form-control" type="text" #contact id="contact">
+        </div>
+        <div class="card-footer">
+          <button *ngIf="!isInEditMode" class="btn btn-primary btn-block" (click)="onAdd()">
+            Add Btn
+          </button>
+          <button *ngIf="isInEditMode" class="btn btn-warning btn-block" (click)="onUpdate()">
+            Update Btn
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Sr.No</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Edit</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of stdData; let i = index">
+            <td>{{i+1}}</td>
+            <td>{{data.fname}} {{data.lname}}</td>
+            <td>{{data.email}}</td>
+            <td>{{data.contact}}</td>
+            <td>
+              <button (click)="onEdit(data)" mat-fab mat-raised-button>
+                <mat-icon>edit</mat-icon>
+              </button>
+            </td>
+            <td>
+              <button (click)="onRemove(data.id)" mat-fab color="primary" mat-raised-button>
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

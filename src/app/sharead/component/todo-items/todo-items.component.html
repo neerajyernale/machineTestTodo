@@ -1,0 +1,60 @@
+<p>todo-items works!</p>
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <label for="todoItem">*TodoItem</label>
+          <br>
+          <input class="form-control" #todo type="text" placeholder="Enter The TodoItem">
+          <select #sel class="form-control">
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+          <div class="card-footer">
+            <button *ngIf="!isInEditMode" class="w-100 btn-primary" (click)="onClick(todo,sel)" mat-flat-button>
+              Add Todo
+            </button>
+            <button *ngIf="isInEditMode" class="w-100 btn-danger" (click)="onUpdate(todo,sel)" mat-flat-button>
+              Update
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Sr.No</th>
+            <th>Todo-items</th>
+            <th>Status</th>
+            <th>Edit</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of todoObj; let i = index">
+            <td>{{i+1}}</td>
+            <td>{{data.task}}</td>
+            <td class="badge"
+                [ngClass]="data.status === 'completed' ? 'bg-success' : 'bg-danger'">
+              {{data.status}}
+            </td>
+            <td>
+              <button (click)="onEdit(data, todo, sel)" mat-fab mat-raised-button>
+                <mat-icon>edit</mat-icon>
+              </button>
+            </td>
+            <td>
+              <button (click)="onRemove(data.id)" mat-fab color="primary" mat-raised-button>
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

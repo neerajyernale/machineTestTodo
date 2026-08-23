@@ -1,0 +1,52 @@
+<p>student-crud works!</p>
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <label for="Fname">Fname*</label>
+                    <input class="form-control" type="text" #fname>
+                     <label for="Fname">Lname*</label>                   
+                    <input class="form-control" type="text" #lname>
+                     <label for="Fname">email*</label>
+                    <input class="form-control" type="text" #email>
+                    <label for="Fname">Contact*</label>               
+                    <input class="form-control" type="text" #contact>                    
+                </div>
+                <div class="card-footer">
+                    <button 
+                    *ngIf="!isInEditMode"
+                    class="btn btn-block btn-primary" (click)="onAdd(fname,lname,email,contact)">Add Btn</button>
+                    <button 
+                    *ngIf="isInEditMode"
+                    class="btn btn-block btn-danger" (click)="onUpdate(fname,lname,email,contact)">Update Btn</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th class="">Sr.No</th>
+                        <th class="">Full Name</th>
+                        <th class="">Email</th>
+                        <th class="">Contact</th>
+                        <th class="">Edit</th>
+                        <th class="">Remove</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let students of studentData,let i='index'">
+                        <td>{{i+1}}</td>
+                        <td>{{students.fname}} {{students.lname}}</td>
+                        <td>{{students.email}}</td>
+                        <td>{{students.contact}}</td>
+                        <td><button class="btn btn-primary btn-sm" (click)="onEdit(students,fname,lname,email,contact)">edit</button></td>
+                        <td><button class="btn btn-danger btn-sm" (click)="onRemove(students.id)">Remove</button></td>
+                    </tr>
+                </tbody>
+            </div>
+        </div>
+    </div>
+</div>
